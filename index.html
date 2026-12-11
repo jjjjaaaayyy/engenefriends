@@ -53,9 +53,9 @@ p.ban{margin-top:-14px;font-weight:700;color:var(--me)}
     <aside class="notice" aria-label="공지">
       <b>📢 공지</b>
       <ol>
-        <li>접속자가 많아 접속이 느려지고 있어요 ㅠㅠ 매칭이 안된다면 새로고침을 시도해 주세요!</li>
-        <li>싸우지마세용.</li>
-        <li>멤버사칭 적당히!! (정말 본인이라면 접속을 삼가 바래요 우린 위버스 딩메에서 만나요~)</li>
+        <li>사용자가 많아 접속이 느려지고 있어요 ㅠㅠ 매칭이 안된다면 새로고침을 시도해 주세요!</li>
+        <li>싸우지마세용. 하나둘셋 엔하이픈 사랑해로 하나되는 우리</li>
+        <li>멤버 사칭 적당히!! (정말 본인이라면 접속을 삼가 바래요 우린 위버스 디엠에서 만나요)</li>
       </ol>
     </aside>
     <fieldset id="quiz">
@@ -84,7 +84,7 @@ const firebaseConfig = {
 /* =========================================== */
 const $ = id => document.getElementById(id);
 const fail = t => { $('error').textContent = t; $('error').hidden = false; };
-const foods = ['카레', '곱도리탕', '딸기초콜릿', '모찌뿌요', '글루텐프리 치즈케이크', '교촌치킨', '없음', '츄파춥스 사우어 로프 젤리', '황금올리브치킨'];
+const foods = ['이치란', '곱도리탕', '딸기초콜릿', '모찌뿌요', '글루텐프리 치즈케이크', '교촌치킨', '없음', '츄파춥스 사우어 로프 젤리', '붕어빵'];
 $('opts').innerHTML = foods.map((f, i) => `<label class="opt"><input type="radio" name="q" id="q${i + 1}" value="${i + 1}"><span>${f}</span></label>`).join('');
 let failed = false;
 const pick = () => document.querySelector('input[name=q]:checked');
