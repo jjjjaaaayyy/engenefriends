@@ -37,6 +37,9 @@ button:disabled,input:disabled{opacity:.45;cursor:default}
 .agree{display:flex;gap:10px;align-items:flex-start}
 .agree input{width:22px;height:22px;flex:none;accent-color:var(--me)}
 p.ban{margin-top:-14px;font-weight:700;color:var(--me)}
+.notice{border:2px solid var(--me);border-radius:6px;padding:12px 14px;background:var(--them);font-size:15px}
+.notice b{display:block;color:var(--me);margin-bottom:4px}
+.notice ol{margin:0;padding-inline-start:1.3em;display:grid;gap:4px}
 #error,#wrong{background:#2c0b0a;color:#ff6961;border:1px solid #ff3b30;padding:12px;border-radius:4px}
 </style>
 </head>
@@ -44,9 +47,17 @@ p.ban{margin-top:-14px;font-weight:700;color:var(--me)}
 <main>
   <p id="error" role="alert" hidden></p>
   <section id="home">
-    <h1>#엔진_트친소<br>#커넥트하실분?</h1>
+    <h1>#엔진_트친소 #커넥트하실분?</h1>
     <p>랜덤으로 엔진 한 명과 1:1로 연결됩니다. 둘 중 한 명이 나가면 대화는 삭제돼요. 🫪</p>
     <p class="ban">엔하이픈 본인 입장 금지. 엔진 제외 입장 금지 💀</p>
+    <aside class="notice" aria-label="공지">
+      <b>📢 공지</b>
+      <ol>
+        <li>접속자가 많아 접속이 느려지고 있어요 ㅠㅠ 매칭이 안된다면 새로고침을 시도해 주세요!</li>
+        <li>싸우지마세용.</li>
+        <li>멤버사칭 적당히!! (정말 본인이라면 접속을 삼가 바래요 우린 위버스 딩메에서 만나요~)</li>
+      </ol>
+    </aside>
     <fieldset id="quiz">
       <legend>다음 중 엔하이픈과 거리가 먼 음식은?</legend>
       <div class="opts" id="opts"></div>
@@ -73,7 +84,7 @@ const firebaseConfig = {
 /* =========================================== */
 const $ = id => document.getElementById(id);
 const fail = t => { $('error').textContent = t; $('error').hidden = false; };
-const foods = ['이치란', '곱도리탕', '딸기초콜릿', '모찌뿌요', '글루텐프리 치즈케이크', '교촌치킨', '없음', '츄파춥스 사우어 로프 젤리', '붕어빵'];
+const foods = ['카레', '곱도리탕', '딸기초콜릿', '모찌뿌요', '글루텐프리 치즈케이크', '교촌치킨', '없음', '츄파춥스 사우어 로프 젤리', '황금올리브치킨'];
 $('opts').innerHTML = foods.map((f, i) => `<label class="opt"><input type="radio" name="q" id="q${i + 1}" value="${i + 1}"><span>${f}</span></label>`).join('');
 let failed = false;
 const pick = () => document.querySelector('input[name=q]:checked');
