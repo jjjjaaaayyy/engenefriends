@@ -90,7 +90,7 @@ async function boot() {
   const V = 'https://www.gstatic.com/firebasejs/10.12.2/';
   const { initializeApp } = await import(V + 'firebase-app.js');
   const { getAuth, signInAnonymously } = await import(V + 'firebase-auth.js');
-  const { getDatabase, ref, push, set, remove, runTransaction, onDisconnect, onValue, onChildAdded, serverTimestamp } = await import(V + 'firebase-database.js');
+  const { getDatabase, ref, push, set, remove, runTransaction, onDisconnect, onValue, onChildAdded, serverTimestamp, goOffline, goOnline } = await import(V + 'firebase-database.js');
 
   const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getDatabase(app);
   const waiting = ref(db, 'waiting');
@@ -118,8 +118,14 @@ async function boot() {
     if (old) { await quiet(remove(ref(db, 'rooms/' + old))); await quiet(onDisconnect(ref(db, 'rooms/' + old)).cancel()); }
   }
 
+  // Free the connection slot while nobody is chatting (free plan allows 100 at once).
+  function rest() {
+    const g = gen;
+    setTimeout(() => { if (g === gen && (mode === 'idle' || mode === 'ended')) goOffline(db); }, 300);
+  }
   async function find() {
     await cleanup();
+    goOnline(db);
     const g = gen; $('log').textContent = ''; $('error').hidden = true; show('search');
     try {
       if (!uid) uid = (await signInAnonymously(auth)).user.uid;
@@ -173,7 +179,7 @@ async function boot() {
   function lost(g) {
     if (g !== gen) return;
     if (mode === 'search') find();
-    else if (mode === 'chat') { cleanup(); show('ended'); note('상대가 나갔어요. 다음을 눌러 새 친구를 만나 보세요.'); }
+    else if (mode === 'chat') { cleanup().then(rest); show('ended'); note('상대가 나갔어요. 다음을 눌러 새 친구를 만나 보세요.'); }
   }
   function listen(rid, g) {
     const at = p => ref(db, `rooms/${rid}/${p}`), end = () => lost(g);
@@ -196,7 +202,7 @@ async function boot() {
     find();
   };
   $('next').onclick = find;
-  $('stop').onclick = async () => { await cleanup(); show('idle'); };
+  $('stop').onclick = async () => { await cleanup(); show('idle'); rest(); };
   $('form').onsubmit = async e => {
     e.preventDefault();
     const x = $('text').value.trim();
