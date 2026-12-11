@@ -56,10 +56,9 @@ p.ban{margin-top:-14px;font-weight:700;color:var(--me)}
     <button id="start" disabled>친구 찾기</button>
   </section>
   <section id="chat" hidden>
-    <header><span id="status" role="status"></span><button id="next">다음</button></header>
+    <header><span id="status" role="status"></span><button id="stop" class="quiet">그만하기</button><button id="next">다음</button></header>
     <div id="log" aria-live="polite"></div>
     <form id="form"><input type="text" id="text" maxlength="500" autocomplete="off" aria-label="메시지" placeholder="메시지 입력" disabled><button id="send" disabled>전송</button></form>
-    <button id="stop" class="quiet">그만하기</button>
   </section>
 </main>
 <script type="module">
@@ -74,7 +73,7 @@ const firebaseConfig = {
 /* =========================================== */
 const $ = id => document.getElementById(id);
 const fail = t => { $('error').textContent = t; $('error').hidden = false; };
-const foods = ['이치란', '곱도리탕', '딸기초콜릿', '모찌뿌요', '글루텐프리 치즈케이크', '청포도에이드', '없음', '츄파춥스 사우어 로프 젤리', '붕어빵'];
+const foods = ['카레', '곱도리탕', '딸기초콜릿', '모찌뿌요', '글루텐프리 치즈케이크', '교촌치킨', '없음', '츄파춥스 사우어 로프 젤리', '황금올리브치킨'];
 $('opts').innerHTML = foods.map((f, i) => `<label class="opt"><input type="radio" name="q" id="q${i + 1}" value="${i + 1}"><span>${f}</span></label>`).join('');
 let failed = false;
 const pick = () => document.querySelector('input[name=q]:checked');
